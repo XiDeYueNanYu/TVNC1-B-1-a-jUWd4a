@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>学习越南语请联系Wx:XiDeYueNanYu</title>
+    <style>
+        body {
+            background-color: #f6faf7;
+            margin-bottom: 60px;
+        }
+        #infoBox { 
+            width: 100%; 
+            max-width: 700px;
+            height: 100px; 
+            margin: 0 auto; 
+            border: 1px solid #88a5a2; 
+            background: #6b8f8b; 
+            color: #ffffff; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            font-size: clamp(40px, 5vw, 80px);
+            font-weight: bold;
+        }
+        #contactBox { 
+            width: 100%; 
+            max-width: 700px;
+            height: 45px; 
+            margin: 0px auto; 
+            border: 1px solid #88a5a2; 
+            background: #6b8f8b; 
+            color: #f4f8a6; 
+            display: flex; 
+            align-items: center; 
+            justify-content: left; 
+            padding-left: 20px;
+            font-size: clamp(12px, 2vw, 15px); 
+            font-weight: bold;
+        }
+        .image-frame {
+            max-width: 700px;
+            margin: 20px auto 0 auto;
+            border: 8px solid #88a5a2;
+            border-radius: 10px;
+            background-color: #ffffff;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            /* Thay đổi từ display: none sang block để hiển thị ảnh */
+            display: block; 
+            overflow: hidden;
+        }
+        .image-frame img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        .content-box {
+            max-width: 700px;
+            margin: 20px auto;
+            padding: 50px;
+            border: 8px solid #88a5a2;
+            border-radius: 10px;
+            background-color: #ffffff;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            font-size: 30px;
+            font-family: Arial;
+            color: #222322;
+            line-height: 3;
+            text-align: justify;
+        }
+        .translated-word {
+            position: relative;
+            display: inline-block;
+            white-space: nowrap;
+            line-height: 1.3;
+            background-color: #e6f0e7;
+            color: #000000;
+            padding: 4px 4px;
+            border-radius: 2px;
+        }
+        .translation {
+            position: absolute;
+            top: -29px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 18px;
+            background-color: #cfd8cf;
+            color: #313a2d;
+            padding: 4px 4px;
+            border-radius: 1px;
+            white-space: nowrap;
+            z-index: 1;
+            line-height: 1;
+        }
+        .original {
+            display: inline;
+            line-height: 1;
+        }
+                .floating-controls {
+                        position: fixed;
+                        bottom: 80px;
+                        right: 20px;
+                        background-color: #f0f0f0;
+                        padding: 10px;
+                        border-radius: 5px;
+                        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+                        text-align: center;
+                        display: block;
+                        z-index: 1000;
+                }
+        #audioPlayer {
+            width: 100%;
+            margin-bottom: 10px;
+        }
+        .time-row {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+        .time-box-group {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+        }
+        .button-group {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+        }
+        .floating-controls p#timeDisplay {
+            font-size: 28px;
+            color: #FFFFFF;
+            background-color: #000000;
+            padding: 5px 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 0;
+        }
+        .floating-controls .time-box {
+            font-size: 16px;
+            color: #FFFFFF;
+            background-color: #555555;
+            padding: 5px 10px;
+            border-radius: 5px;
+            min-width: 60px;
+        }
+        .tua-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 5px;
+            margin-bottom: 10px;
+            flex-wrap: wrap;
+        }
+        .action-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+        }
+        .control-button {
+            width: 50px;
+            height: 50px;
+            background-color: #363535;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .control-button:disabled {
+            background-color: #888888;
+            cursor: not-allowed;
+        }
+        .control-button:hover:not(:disabled) {
+            background-color: #000000;
+        }
+        .pause-play-button {
+            background-color: #FF4500;
+        }
+        .pause-play-button:hover {
+            background-color: #CC3700;
+        }
+        .toggle-button {
+            background-color: #4682B4;
+        }
+        .toggle-button:hover {
+            background-color: #36648B;
+        }
+        .loop-button {
+            background-color: #3c923c;
+        }
+        .loop-button:hover {
+            background-color: #347d34;
+        }
+        .clear-button {
+            background-color: #bc3f13;
+        }
+        .clear-button:hover {
+            background-color: #d15124;
+        }
+        .active {
+            background-color: #ffffff; 
+            border-radius: 5px;
+        }
+        
+        #quizContainer {
+            display: none;
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0px auto;
+            padding: 10px;
+            color: #88a5a2;
+            font-size: 20px;
+            font-weight: bold;
+        }
+        .question {
+            margin-bottom: 20px;
+            padding: 18px;
+            color: #21292c;
+            border: 5px solid #88a5a2;
+            border-radius: 10px;
+            background-color: #ffffff;
+            font-size: 20px;
+            font-weight: bold;
+        }
+        .options label {
+            display: block;
+            margin: 15px 0;
+            cursor: pointer;
+            color: #21292c;
+            font-size: 16px;
+            font-weight: bold;
+        }
+        #result {
+            margin-top: 20px;
+            padding: 10px;
+            display: none;
+            border: 5px solid #88a5a2;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: bold;
+            background-color: #ffffff;
+            color: #007a33;
+        }
+        .wrong-answer {
+            color: #f65936;
+            margin: 10px 0;
+            font-size: 16px;
+            font-weight: bold;
+        }
+        #submitQuiz {
+            font-family: Arial, sans-serif;
+            padding: 10px 20px;
+                        margin-bottom: 20px;
+            border: 3px solid #88a5a2;
+            background-color: #ff5a36;
+            border-radius: 5px;
+            color: #ffffff;
+            cursor: pointer;
+            font-size: 18px;
+            font-weight: bold;
+        }
+        #submitQuiz:hover {
+            background-color: #ff844a;
+        }
+        .floating-mode-bar {
+            position: fixed;
+            bottom: 0px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: #6b8f8b;
+            padding: 10px;
+            border-radius: 5px;
+            box-shadow: 0 0px 5px rgba(0, 0, 0, 1);
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            z-index: 1000;
+            width: 100%;
+            max-width: 900px;
+        }
+        .mode-button {
+            padding: 10px 20px;
+            border: 2px solid #c3d2d0;
+            background: #d2dddc;
+            color: #202a29;
+            font-size: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 5px;
+            transition: border-color 0.5s;
+        }
+        .mode-button.active {
+            border: 2px solid #ffffff;
+            background: #f9f9f9;
+            color: #202a29;
+        }
+
+        /* 词汇 (Word Search) Styles */
+        #vocabContainer {
+            display: none;
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            color: #88a5a2;
+            font-size: 20px;
+            font-weight: bold;
+        }
+        .ws-grid {
+            display: grid; 
+            gap: 2px;
+            background-color: #bcbcbc;
+            padding: 2px;
+            margin: 15px auto;
+            border-radius: 4px;
+            width: fit-content;
+            border: 2px solid #88a5a2;
+            overflow: hidden;
+        }
+        .ws-cell {
+            width: 40px;
+            height: 40px;
+            font-size: 22px;
+            font-weight: bold;
+            color: #333;
+            background-color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            user-select: none;
+            transition: background 0.2s;
+        }
+        .ws-cell.active { background-color: #FFD306; color: #000; }
+        .ws-cell.found { background-color: #93c47d; color: white; }
+
+        .hints-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin: 15px auto;
+        }
+        .hint-item {
+            background-color: #f8fcf8;
+            color: #6aa84f;
+            font-size: 16px;
+            padding: 3px 5px;
+            border-radius: 8px;
+            border: 2px solid #a5d6a7;
+            text-align: center;
+            min-width: 60px;
+        }
+        .hint-item.found {
+            background-color: #93c47d;
+            color: white;
+            border-color: #6aa84f;
+        }
+
+        /* Mobile styles */
+        @media (max-width: 768px) { 
+            .content-box { font-size: 19px; padding: 20px; line-height: 3.5; }
+            #infoBox { width: 90%; font-size: 40px; }
+            #contactBox { width: 90%; font-size: 14px; }
+            
+            #vocabContainer {
+                max-width: 100%;                
+                padding: 10px 5px;              
+            }
+
+            .ws-grid {
+                display: grid !important;
+                width: 100%;                    
+                gap: 2px;                       
+                padding: 2px;
+                margin: 15px 0;                 
+                aspect-ratio: auto;             
+            }
+
+            .ws-cell {
+                aspect-ratio: 1 / 1;            
+                width: auto;                    
+                height: auto;                   
+                font-size: clamp(12px, 3.5vw, 16px); 
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                padding: 0;                     
+            }
+
+            .ws-cell span {                     
+                font-size: inherit;
+                line-height: 1;
+            }
+
+            .mode-button { 
+                padding: 8px 10px; 
+                font-size: 16px; 
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="infoBox">习得越南语</div>
+    <div id="contactBox">讲师-阮玉煌 | Weixin：XiDeYueNanYu</div>
+    <div id="contentContainer">
+        <div class="image-frame" id="imageFrame">
+            <img id="contentImage" src="anhminhhoa.jpg" alt="Content Image">
+        </div>
+        <div class="content-box" id="content"></div>
+    </div>
+    <div id="quizContainer">
+        <h1>回答下面问题</h1>
+        <form id="quizForm">
+            <div id="questions"></div>
+            <button type="button" id="submitQuiz" onclick="checkAnswers()">提交</button>
+        </form>
+        <div id="result"></div>
+    </div>
+    <div id="vocabContainer">
+        <div class="vocab-navigation" style="display: flex; justify-content: center; align-items: center; gap: 20px; margin-bottom: 20px;">
+            <button class="nav-button" id="prevVocab" style="padding: 10px 20px; border: 2px solid #88a5a2; background: #d2dddc; border-radius: 5px; font-weight: bold;">◀ 上一组</button>
+            <span id="vocabProgress" style="font-size: 20px; color: #ff7f50;"></span>
+            <button class="nav-button" id="nextVocab" style="padding: 10px 20px; border: 2px solid #88a5a2; background: #d2dddc; border-radius: 5px; font-weight: bold;">下一组 ▶</button>
+        </div>
+        <div class="lv3-title" id="lv3Title" style="text-align: center; color: #93c47d; margin-bottom: 10px; background: #f0f8f0; padding: 10px; border-radius: 10px;">在网格中找出以下词语</div>
+        <div id="wsGrid" class="ws-grid"></div>
+        <div class="hints-container" id="hintsContainer"></div>
+    </div>
+
+    <div class="floating-controls" id="floatingControls">
+        <audio id="audioPlayer" src="lesson.wav" controls></audio>
+        <div class="time-row">
+            <p id="timeDisplay">00:00</p>
+            <div class="time-box-group">
+                <span class="time-box" id="loopStart">--:--</span>
+                <span class="time-box" id="loopEnd">--:--</span>
+            </div>
+            <div class="button-group">
+                <button class="control-button loop-button" id="loopButton">听</button>
+                <button class="control-button clear-button" id="clearButton">删</button>
+            </div>
+        </div>
+        <div class="tua-buttons">
+            <button class="control-button" id="rewind5sButton">-5s</button>
+            <button class="control-button" id="rewind1sButton">-1s</button>
+            <button class="control-button" id="forward1sButton">+1s</button>
+            <button class="control-button" id="forward5sButton">+5s</button>
+        </div>
+        <div class="action-buttons">
+            <button class="control-button pause-play-button" id="pausePlayButton">播</button>
+            <button class="control-button toggle-button" id="toggleControlsButton">藏</button>
+        </div>
+    </div>
+
+    <div class="floating-mode-bar">
+        <button class="mode-button active" id="contentMode">内容</button>
+        <button class="mode-button" id="quizMode">回答问题</button>
+        <button class="mode-button" id="vocabMode">词汇</button>
+    </div>
+
+    <audio id="correctAudio" src="Dung.mp3"></audio>
+    <audio id="wrongAudio" src="Sai.mp3"></audio>
+
+<script>
+
+const textContentData = [
+    `Cuộc sống sinh viên tại Việt Nam khá năng động và đa dạng, đặc biệt đối với sinh viên nước ngoài đang học tiếng Việt hoặc học các chương trình đại học. Bên cạnh việc học trên lớp, sinh viên còn có nhiều cơ hội trải nghiệm văn hóa và đời sống hằng ngày của người Việt.
+
+Về học tập, sinh viên thường học theo thời khóa biểu cố định trong tuần. Các buổi học diễn ra vào buổi sáng hoặc buổi chiều, mỗi buổi kéo dài từ một đến ba tiết. Ngoài giờ học trên lớp, sinh viên cần dành thời gian tự học, làm bài tập và chuẩn bị cho các bài kiểm tra. Ở các trường đại học, sinh viên được khuyến khích trao đổi ý kiến, làm việc nhóm và chủ động hỏi giáo viên khi chưa hiểu bài. Đối với sinh viên nước ngoài, việc sử dụng tiếng Việt trong lớp học vừa là thử thách vừa là cơ hội để tiến bộ nhanh hơn.
+
+Về sinh hoạt, nhiều sinh viên sống trong ký túc xá hoặc thuê phòng trọ gần trường. Chi phí sinh hoạt tại Việt Nam nhìn chung không quá cao so với nhiều nước khác, nên sinh viên có thể tiết kiệm nếu biết chi tiêu hợp lý. Các bữa ăn hằng ngày khá đa dạng, sinh viên có thể ăn ở căng tin trường, quán ăn bình dân hoặc tự nấu ăn cùng bạn bè.
+
+Ngoài việc học, sinh viên Việt Nam rất tích cực tham gia các hoạt động ngoại khóa như câu lạc bộ thể thao, âm nhạc, tình nguyện hoặc giao lưu văn hóa. Đây là cơ hội tốt để kết bạn, rèn luyện kỹ năng mềm và hiểu hơn về xã hội Việt Nam. Sinh viên nước ngoài khi tham gia các hoạt động này thường nhận được sự giúp đỡ và hướng dẫn nhiệt tình từ bạn bè Việt Nam.
+
+Nhìn chung, cuộc sống sinh viên tại Việt Nam không chỉ xoay quanh việc học mà còn là quá trình trải nghiệm, thích nghi và trưởng thành. Đây là quãng thời gian đáng nhớ, giúp sinh viên tích lũy kiến thức, kỹ năng và nhiều kỷ niệm đẹp.`
+];
+const dictionary = {
+    "sinh viên": "学生",
+    "Việt Nam": "越南",
+    "năng động": "充满活力",
+    "đa dạng": "多样",
+    "đặc biệt": "特别，尤其",
+    "đối với": "对于",
+    "nước ngoài": "外国",
+    "tiếng Việt": "越南语",
+    "chương trình": "课程",
+    "đại học": "大学",
+    "bên cạnh": "...的同时",
+    "lớp": "班，课堂",
+    "cơ hội": "机会",
+    "văn hóa": "文化",
+    "đời sống": "生活",
+    "Việt": "越南人",
+    "học tập": "学习",
+    "thời khóa biểu": "课程表",
+    "cố định": "固定",
+    "buổi học": "课时",
+    "tiết": "节课",
+    "dành thời gian": "花时间",
+    "bài tập": "作业",
+    "chuẩn bị": "准备",
+    "kiểm tra": "考试",
+    "khuyến khích": "鼓励",
+    "trao đổi": "交流",
+    "chủ động": "主动",
+    "giáo viên": "老师",
+    "thử thách": "挑战",
+    "tiến bộ": "进步",
+    "sinh hoạt": "生活",
+    "nhìn chung": "一般来说",
+    "ký túc xá": "宿舍",
+    "phòng trọ": "出租房",
+    "trường": "学校",
+    "chi phí": "费用",
+    "nước": "国家",
+    "tiết kiệm": "节省",
+    "chi tiêu": "开支",
+    "bữa ăn": "餐食",
+    "căng tin": "食堂",
+    "quán ăn": "餐馆",
+    "bình dân": "平民，普通的",
+    "nấu ăn": "做饭",
+    "bạn bè": "朋友",
+    "học": "学习",
+    "tích cực": "积极",
+    "tham gia": "参加",
+    "hoạt động": "活动",
+    "ngoại khóa": "课外",
+    "câu lạc bộ": "俱乐部",
+    "thể thao": "体育",
+    "âm nhạc": "音乐",
+    "tình nguyện": "志愿",
+    "giao lưu": "交流",
+    "kết bạn": "交朋友",
+    "rèn luyện": "锻炼",
+    "kỹ năng mềm": "软技能",
+    "xã hội": "社会",
+    "hướng dẫn": "指引",
+    "nhiệt tình": "热情",
+    "xoay quanh": "围绕着",
+    "quá trình": "过程",
+    "trải nghiệm": "体验",
+    "thích nghi": "适应",
+    "trưởng thành": "成长",
+    "kiến thức": "知识",
+    "kỹ năng": "技能",
+    "kỷ niệm": "回忆"
+};
+const quizData = [
+    {
+        question: "Theo bài đọc, bài học nào được ngụ ý là kết quả trực tiếp của việc chi phí sinh hoạt hợp lý ở Việt Nam?",
+        options: ["Sinh viên có thể mua sách giáo khoa đắt tiền hơn", "Sinh viên có thể chọn ở trong các căn hộ cao cấp", "Sinh viên có thể tiết kiệm tiền nếu chi tiêu hợp lý", "Sinh viên buộc phải làm thêm nhiều giờ"],
+        correct: "Sinh viên có thể tiết kiệm tiền nếu chi tiêu hợp lý"
+    },
+    {
+        question: "Từ “đa dạng” trong đoạn đầu tiên gần nghĩa nhất với từ nào sau đây?",
+        options: ["Đơn điệu", "Phong phú", "Phức tạp", "Bận rộn"],
+        correct: "Phong phú"
+    },
+    {
+        question: "Điều nào sau đây KHÔNG được đề cập là một phần của thói quen học tập điển hình của sinh viên đại học ở Việt Nam?",
+        options: ["Làm việc nhóm", "Tự học ngoài giờ lên lớp", "Tham gia các câu lạc bộ ngoại khóa", "Chủ động hỏi giáo viên"],
+        correct: "Tham gia các câu lạc bộ ngoại khóa"
+    },
+    {
+        question: "Có thể suy luận điều gì về thái độ của các trường đại học Việt Nam đối với sự tham gia của sinh viên trong lớp học?",
+        options: ["Họ không khuyến khích thảo luận mở", "Họ mong đợi sinh viên hoàn toàn thụ động", "Họ khuyến khích sinh viên trao đổi ý kiến và đặt câu hỏi", "Họ ưu tiên ghi nhớ hơn là hiểu bài"],
+        correct: "Họ khuyến khích sinh viên trao đổi ý kiến và đặt câu hỏi"
+    },
+    {
+        question: "Theo bài đọc, tại sao việc sử dụng tiếng Việt trong lớp học lại được coi là một “cơ hội” cho sinh viên nước ngoài?",
+        options: ["Vì nó cho phép họ bỏ qua các bài kiểm tra", "Vì nó giúp họ tiến bộ nhanh hơn trong ngôn ngữ", "Vì nó miễn cho họ khỏi việc làm bài tập về nhà", "Vì nó đảm bảo họ sẽ được điểm cao"],
+        correct: "Vì nó giúp họ tiến bộ nhanh hơn trong ngôn ngữ"
+    },
+    {
+        question: "Mục đích chính của tác giả khi viết đoạn văn này là gì?",
+        options: ["Phê bình hệ thống giáo dục đại học của Việt Nam", "Quảng bá du lịch Việt Nam cho sinh viên", "Mô tả và tóm tắt các khía cạnh của cuộc sống sinh viên ở Việt Nam", "So sánh cuộc sống sinh viên trong nước và quốc tế"],
+        correct: "Mô tả và tóm tắt các khía cạnh của cuộc sống sinh viên ở Việt Nam"
+    },
+    {
+        question: "Điều nào sau đây là lợi ích chính của việc tham gia các hoạt động ngoại khóa đối với sinh viên nước ngoài theo bài đọc?",
+        options: ["Họ nhận được tín chỉ học tập bổ sung", "Họ nhận được sự giúp đỡ và hướng dẫn nhiệt tình từ sinh viên Việt Nam", "Họ được miễn giảm học phí", "Họ có thể tránh các giờ học trên lớp"],
+        correct: "Họ nhận được sự giúp đỡ và hướng dẫn nhiệt tình từ sinh viên Việt Nam"
+    },
+    {
+        question: "Cụm từ “quá trình trải nghiệm, thích nghi và trưởng thành” ngụ ý điều gì về cuộc sống sinh viên?",
+        options: ["Đó là một giai đoạn ngắn ngủi và dễ dàng", "Đó là một hành trình cá nhân với nhiều thách thức và sự phát triển", "Nó chủ yếu tập trung vào giải trí và xã hội hóa", "Nó không liên quan gì đến việc học tập chính thức"],
+        correct: "Đó là một hành trình cá nhân với nhiều thách thức và sự phát triển"
+    },
+    {
+        question: "Từ “tích lũy” trong câu cuối cùng gần nghĩa nhất với từ nào sau đây?",
+        options: ["Lãng phí", "Thu thập", "Quên lãng", "Phân tán"],
+        correct: "Thu thập"
+    },
+    {
+        question: "Thông tin nào sau đây về chỗ ở của sinh viên là KHÔNG chính xác dựa trên bài đọc?",
+        options: ["Tất cả sinh viên quốc tế đều phải sống trong ký túc xá", "Nhiều sinh viên sống trong ký túc xá", "Nhiều sinh viên thuê phòng trọ gần trường", "Chỗ ở là một phần của chi phí sinh hoạt"],
+        correct: "Tất cả sinh viên quốc tế đều phải sống trong ký túc xá"
+    },
+    {
+        question: "Theo bài đọc, sinh viên có thể chọn phương án nào sau đây cho bữa ăn hàng ngày của mình?",
+        options: ["Chỉ được ăn tại căng tin trường", "Ăn ở căng tin, quán ăn bình dân, hoặc tự nấu ăn", "Bắt buộc phải tự nấu ăn để tiết kiệm tiền", "Nhận suất ăn miễn phí từ trường đại học"],
+        correct: "Ăn ở căng tin, quán ăn bình dân, hoặc tự nấu ăn"
+    },
+    {
+        question: "Thái độ tổng thể của tác giả đối với cuộc sống sinh viên ở Việt Nam được thể hiện trong bài đọc là gì?",
+        options: ["Tiêu cực và chỉ trích", "Trung lập và chỉ cung cấp thông tin", "Tích cực và coi đó là một trải nghiệm đáng giá", "Hoài nghi và không chắc chắn"],
+        correct: "Tích cực và coi đó là một trải nghiệm đáng giá"
+    }
+];
+
+    // GIỮ NGUYÊN TOÀN BỘ LOGIC WORD SEARCH VÀ AUDIO
+    const vocabList = Object.keys(dictionary);
+    let currentVocabIndex = 0;
+    let lv3Groups = [];
+    let wsStart = null;
+    let foundWordsInCurrentGroup = new Set();
+
+    function generateGroups(size) {
+        let pool = vocabList.map(k => ({ word: k, translation: dictionary[k] })).sort(() => Math.random() - 0.5);
+        let groups = [];
+        for (let i = 0; i < pool.length; i += size) {
+            let group = pool.slice(i, i + size);
+            if (group.length < size) {
+                let remaining = size - group.length;
+                let available = pool.filter(item => !group.some(g => g.word === item.word));
+                available.sort(() => Math.random() - 0.5);
+                group = group.concat(available.slice(0, remaining));
+            }
+            groups.push(group);
+        }
+        return groups;
+    }
+
+    function resetCurrentGroupTracking() { foundWordsInCurrentGroup.clear(); }
+
+    function checkIfGroupCompleted(words) { return words.every(w => foundWordsInCurrentGroup.has(w)); }
+
+    function renderLv3() {
+        resetCurrentGroupTracking();
+        const wsGrid = document.getElementById('wsGrid');
+        const hintsContainer = document.getElementById('hintsContainer');
+        const items = lv3Groups[currentVocabIndex];
+        const words = items.map(it => it.word.replace(/\s/g, '').toUpperCase());
+        const maxWordLength = Math.max(...words.map(w => w.length));
+        const cols = 10;
+        let rows = maxWordLength <= 10 ? 10 : maxWordLength + 1;
+        const grid = Array(rows).fill().map(() => Array(cols).fill(''));
+
+        words.forEach(w => {
+            let placed = false;
+            let attempts = 0;
+            while (!placed && attempts < 100) {
+                attempts++;
+                let isVertical = Math.random() < 0.5;
+                let startRow, startCol;
+                if (isVertical) {
+                    if (w.length > rows) isVertical = false;
+                    else {
+                        startRow = Math.floor(Math.random() * (rows - w.length + 1));
+                        startCol = Math.floor(Math.random() * cols);
+                    }
+                } else {
+                    if (w.length > cols) {
+                        if (w.length <= rows) { isVertical = true; startRow = Math.floor(Math.random() * (rows - w.length + 1)); startCol = Math.floor(Math.random() * cols); }
+                        else return;
+                    } else {
+                        startRow = Math.floor(Math.random() * rows);
+                        startCol = Math.floor(Math.random() * (cols - w.length + 1));
+                    }
+                }
+                let valid = true;
+                for (let i = 0; i < w.length; i++) {
+                    let checkRow = isVertical ? startRow + i : startRow;
+                    let checkCol = isVertical ? startCol : startCol + i;
+                    if (checkRow >= rows || checkCol >= cols || (grid[checkRow][checkCol] !== '' && grid[checkRow][checkCol] !== w[i])) { valid = false; break; }
+                }
+                if (valid) {
+                    for (let i = 0; i < w.length; i++) {
+                        let rr = isVertical ? startRow + i : startRow;
+                        let cc = isVertical ? startCol : startCol + i;
+                        grid[rr][cc] = w[i];
+                    }
+                    placed = true;
+                }
+            }
+        });
+
+        const alpha = "ABCDEGHIJKLMNOPQRSTUVXY";
+        for (let r = 0; r < rows; r++) {
+            for (let c = 0; c < cols; c++) {
+                if (grid[r][c] === '') grid[r][c] = alpha[Math.floor(Math.random() * alpha.length)];
+            }
+        }
+
+        wsGrid.innerHTML = '';
+        wsGrid.style.gridTemplateColumns = `repeat(${cols}, 1fr)`;
+        for (let r = 0; r < rows; r++) {
+            for (let c = 0; c < cols; c++) {
+                const cell = document.createElement('div');
+                cell.className = 'ws-cell';
+                cell.innerText = grid[r][c];
+                cell.dataset.r = r; cell.dataset.c = c;
+                cell.onclick = () => handleWSClick(cell, words);
+                wsGrid.appendChild(cell);
+            }
+        }
+
+        hintsContainer.innerHTML = items.map(it => {
+            const key = it.word.replace(/\s/g, '').toUpperCase();
+            return `<div class="hint-item" id="h-${key}">${it.translation}</div>`;
+        }).join('');
+        document.getElementById('vocabProgress').textContent = `${currentVocabIndex + 1}/${lv3Groups.length}`;
+    }
+
+    function handleWSClick(cell, words) {
+        if (!wsStart) { wsStart = cell; cell.classList.add('active'); return; }
+        let r1 = +wsStart.dataset.r, c1 = +wsStart.dataset.c;
+        let r2 = +cell.dataset.r, c2 = +cell.dataset.c;
+        let path = [];
+        if (r1 === r2) {
+            const min = Math.min(c1, c2), max = Math.max(c1, c2);
+            for (let i = min; i <= max; i++) path.push(document.querySelector(`[data-r="${r1}"][data-c="${i}"]`));
+        } else if (c1 === c2) {
+            const min = Math.min(r1, r2), max = Math.max(r1, r2);
+            for (let i = min; i <= max; i++) path.push(document.querySelector(`[data-r="${i}"][data-c="${c1}"]`));
+        }
+        if (path.length > 1) {
+            let str = path.map(e => e.innerText).join('');
+            let rev = str.split('').reverse().join('');
+            let foundWord = words.includes(str) ? str : (words.includes(rev) ? rev : null);
+            if (foundWord) {
+                document.getElementById('correctAudio').play();
+                path.forEach(e => e.classList.add('found'));
+                document.getElementById(`h-${foundWord}`).classList.add('found');
+                foundWordsInCurrentGroup.add(foundWord);
+                if (checkIfGroupCompleted(words)) {
+                    setTimeout(() => { if (currentVocabIndex < lv3Groups.length - 1) { currentVocabIndex++; renderLv3(); } }, 1200);
+                }
+            } else { document.getElementById('wrongAudio').play(); }
+        }
+        document.querySelectorAll('.ws-cell').forEach(c => c.classList.remove('active'));
+        wsStart = null;
+    }
+
+    // CHẾ ĐỘ HIỂN THỊ
+    document.getElementById('contentMode').onclick = () => {
+        showSection('contentContainer');
+        document.getElementById('floatingControls').style.display = 'block';
+        document.getElementById('imageFrame').style.display = 'block'; // Hiển thị ảnh
+    };
+
+    document.getElementById('quizMode').onclick = () => {
+        showSection('quizContainer');
+        document.getElementById('floatingControls').style.display = 'none';
+        loadQuiz();
+    };
+
+    document.getElementById('vocabMode').onclick = () => {
+        showSection('vocabContainer');
+        document.getElementById('floatingControls').style.display = 'none';
+        if (lv3Groups.length === 0) { lv3Groups = generateGroups(6); currentVocabIndex = 0; }
+        renderLv3();
+    };
+
+    function showSection(id) {
+        ['contentContainer', 'quizContainer', 'vocabContainer'].forEach(s => {
+            document.getElementById(s).style.display = s === id ? 'block' : 'none';
+        });
+        document.querySelectorAll('.mode-button').forEach(b => {
+            b.classList.toggle('active', b.id === id.replace('Container', '') + 'Mode');
+        });
+    }
+
+    // CÁC HÀM KHÁC GIỮ NGUYÊN
+    function renderText() {
+        let html = textContentData[0].replace(/\n/g, "<br>");
+        const sortedKeys = Object.keys(dictionary).sort((a, b) => b.length - a.length);
+        const matches = [];
+        sortedKeys.forEach(key => {
+            const regex = new RegExp(`(\\b|[.,!?:;()\\n\\s]|^)(${key.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})(\\b|[.,!?:;()\\n\\s]|$)`, 'gi');
+            let match;
+            while ((match = regex.exec(html)) !== null) {
+                matches.push({ start: match.index + (match[1] || '').length, end: match.index + (match[1] || '').length + match[2].length, prefix: match[1] || '', word: match[2], suffix: match[3] || '', translation: dictionary[key] });
+            }
+        });
+        matches.sort((a, b) => a.start - b.start);
+        const filtered = []; let lastEnd = -Infinity;
+        for (const m of matches) { if (m.start >= lastEnd) { filtered.push(m); lastEnd = m.end; } }
+        for (let i = filtered.length - 1; i >= 0; i--) {
+            const { start, end, prefix, word, suffix, translation } = filtered[i];
+            const wrapped = `${prefix}<span class="translated-word"><span class="translation">${translation}</span><span class="original">${word}</span></span>${suffix}`;
+            html = html.slice(0, start - prefix.length) + wrapped + html.slice(end + suffix.length);
+        }
+        document.getElementById('content').innerHTML = html;
+    }
+
+    function loadQuiz() {
+        const questionsDiv = document.getElementById('questions'); questionsDiv.innerHTML = '';
+        quizData.forEach((q, index) => {
+            const qDiv = document.createElement('div'); qDiv.className = 'question';
+            let html = `<p>${index + 1}. ${q.question}</p>`;
+            q.options.forEach((opt, i) => {
+                const id = `q${index}_${i}`;
+                html += `<label for="${id}"><input type="radio" name="question${index}" value="${opt}" id="${id}"> ${opt}</label><br>`;
+            });
+            qDiv.innerHTML = html; questionsDiv.appendChild(qDiv);
+        });
+    }
+
+    function checkAnswers() {
+        let score = 0;
+        quizData.forEach((item, index) => {
+            const selected = document.querySelector(`input[name="question${index}"]:checked`);
+            if (selected && selected.value === item.correct) score++;
+        });
+        const resultDiv = document.getElementById('result');
+        resultDiv.style.display = 'block';
+        resultDiv.innerHTML = `<h3>Kết quả: ${score}/${quizData.length}</h3>`;
+        if (score === quizData.length) document.getElementById('correctAudio').play(); else document.getElementById('wrongAudio').play();
+    }
+
+    // AUDIO LOGIC (GIỮ NGUYÊN)
+    const audio = document.getElementById('audioPlayer');
+    const timeDisplay = document.getElementById('timeDisplay');
+    const pausePlayButton = document.getElementById('pausePlayButton');
+    
+    audio.ontimeupdate = () => { 
+        timeDisplay.textContent = formatTime(audio.currentTime); 
+        if (isLooping && customLoopStart !== null && audio.currentTime >= customLoopEnd) audio.currentTime = customLoopStart;
+    };
+
+    function formatTime(s) { return `${Math.floor(s/60).toString().padStart(2,'0')}:${Math.floor(s%60).toString().padStart(2,'0')}`; }
+
+    let customLoopStart = null, customLoopEnd = null, isLooping = false, clickCount = 0;
+    timeDisplay.onclick = () => {
+        if (audio.paused) {
+            clickCount++;
+            if (clickCount === 1) { customLoopStart = audio.currentTime; document.getElementById('loopStart').textContent = formatTime(customLoopStart); }
+            else { customLoopEnd = audio.currentTime; document.getElementById('loopEnd').textContent = formatTime(customLoopEnd); clickCount = 0; }
+        }
+    };
+    
+    document.getElementById('loopButton').onclick = () => { if(customLoopStart!==null && customLoopEnd!==null) { audio.currentTime = customLoopStart; audio.play(); isLooping = true; }};
+    document.getElementById('clearButton').onclick = () => { customLoopStart = null; customLoopEnd = null; isLooping = false; document.getElementById('loopStart').textContent = "--:--"; document.getElementById('loopEnd').textContent = "--:--"; };
+    pausePlayButton.onclick = () => { if (audio.paused) { audio.play(); pausePlayButton.textContent = "停"; } else { audio.pause(); pausePlayButton.textContent = "播"; }};
+    
+    document.getElementById('rewind5sButton').onclick = () => audio.currentTime -= 5;
+    document.getElementById('forward5sButton').onclick = () => audio.currentTime += 5;
+        // Gán logic cho nút lùi 1 giây
+document.getElementById('rewind1sButton').onclick = () => {
+    audio.currentTime = Math.max(0, audio.currentTime - 1);
+};
+
+// Gán logic cho nút tiến 1 giây
+document.getElementById('forward1sButton').onclick = () => {
+    audio.currentTime = Math.min(audio.duration, audio.currentTime + 1);
+};
+    document.getElementById('toggleControlsButton').onclick = () => {
+        const controls = document.getElementById('floatingControls');
+        const isHidden = timeDisplay.style.display === 'none';
+        [timeDisplay, document.querySelector('.tua-buttons'), document.querySelector('.time-box-group'), document.querySelector('.button-group'), pausePlayButton].forEach(el => el.style.display = isHidden ? 'flex' : 'none');
+        document.getElementById('toggleControlsButton').textContent = isHidden ? "藏" : "示";
+    };
+
+    renderText();
+    lv3Groups = generateGroups(6);
+</script>
+</body>
+</html>
